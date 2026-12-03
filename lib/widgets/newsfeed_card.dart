@@ -10,6 +10,11 @@ import 'custom_text.dart';
 // Enhancement 3: the like and comment buttons are widgets.
 
 class NewsFeedCard extends StatelessWidget {
+  static const Map<String, String> _avatarAssetsByAuthor = {
+    'Arjay Postor': 'assets/images/myprofile.jpeg.png',
+    'Lance Quinones': 'assets/images/kobe.png',
+  };
+
   const NewsFeedCard({
     super.key,
     required this.authorName,
@@ -29,6 +34,8 @@ class NewsFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final profileImageAsset = _avatarAssetsByAuthor[authorName];
+
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       color: AppColors.white,
@@ -40,27 +47,23 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
+                // Profile avatar.
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
-                  child: const Icon(Icons.person, color: AppColors.grey),
+                  backgroundImage: profileImageAsset == null
+                      ? null
+                      : AssetImage(profileImageAsset),
+                  child: profileImageAsset == null
+                      ? const Icon(Icons.person, color: AppColors.grey)
+                      : null,
                 ),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(
-                      text: authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    CustomText(
-                      text: date,
-                      fontSize: 13,
-                      color: AppColors.grey,
-                    ),
+                    CustomText(text: authorName, fontWeight: FontWeight.bold),
+                    CustomText(text: date, fontSize: 13, color: AppColors.grey),
                   ],
                 ),
                 const Spacer(),

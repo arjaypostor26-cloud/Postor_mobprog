@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 
-// Values used in many places: colors for the app.
-// Change these values to fit your own app.
+// Colors used throughout the BarkadaUp app.
 
 class AppColors {
   AppColors._();
 
-  // Facebook blue, used for the app bar title and the like button.
-  static const Color facebookBlue = Color(0xFF1877F2);
+  // BarkadaUp brand colors
+  static const Color facebookBlue = Color(0xFF7652B5);
   static const Color white = Colors.white;
-  static const Color black = Colors.black;
-  static const Color grey = Colors.grey;
-  static const Color lightGrey = Color(0xFFF0F2F5);
-  static const Color background = Color(0xFFF0F2F5);
+  static const Color black = Color(0xFF24202B);
+  static const Color grey = Color(0xFF8E8A96);
+  static const Color lightGrey = Color(0xFFF1ECF8);
+  static const Color background = Color(0xFFFAF8FD);
 }

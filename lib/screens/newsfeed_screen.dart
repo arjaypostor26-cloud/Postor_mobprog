@@ -32,22 +32,94 @@ class NewsFeedScreen extends StatefulWidget {
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
+    // Post 1 - Your post
     Post(
       authorName: 'Arjay Postor',
-      date: 'October 11',
+      date: 'November 26, 2026',
       text: 'Love yall man',
       likes: 100,
       imageAsset: null,
     ),
+
+    // Post 2 - Classmate's post
     Post(
-      authorName: "Lance Quinones",
-      date: 'December 2',
-      text: 'G Boracay!',
+      authorName: 'Lance Quinones',
+      date: 'December 7, 2026',
+      text: 'G Boracay lezz go!',
       likes: 420,
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
       imageAsset: 'assets/images/images.png',
+    ),
+
+    // Post 3
+    Post(
+      authorName: 'Juan Dela Cruz',
+      date: 'November 27, 2026',
+      text: 'Enjoying my day with friends!',
+      likes: 85,
+      imageAsset: null,
+    ),
+
+    // Post 4
+    Post(
+      authorName: 'Maria Santos',
+      date: 'November 28, 2026',
+      text: 'Small progress is still progress.',
+      likes: 150,
+      imageAsset: null,
+    ),
+
+    // Post 5
+    Post(
+      authorName: 'Kevin Reyes',
+      date: 'November 29, 2026',
+      text: 'Basketball day! Nothing beats playing with friends.',
+      likes: 230,
+      imageAsset: null,
+    ),
+
+    // Post 6
+    Post(
+      authorName: 'Angela Garcia',
+      date: 'November 30, 2026',
+      text: 'Stay positive and keep moving forward.',
+      likes: 95,
+      imageAsset: null,
+    ),
+
+    // Post 7
+    Post(
+      authorName: 'Mark Villanueva',
+      date: 'December 1, 2026',
+      text: 'Another day, another opportunity to improve.',
+      likes: 178,
+      imageAsset: null,
+    ),
+
+    // Post 8
+    Post(
+      authorName: 'Joshua Ramos',
+      date: 'December 2, 2026',
+      text: 'Hard work always pays off. Keep grinding!',
+      likes: 310,
+      imageAsset: null,
+    ),
+
+    // Post 9
+    Post(
+      authorName: 'Sophia Cruz',
+      date: 'December 2, 2026',
+      text: 'Making memories that will last forever.',
+      likes: 125,
+      imageAsset: null,
+    ),
+
+    // Post 10
+    Post(
+      authorName: 'Daniel Flores',
+      date: 'December 2, 2026',
+      text: 'Good things take time. Trust the process.',
+      likes: 200,
+      imageAsset: null,
     ),
   ];
 
