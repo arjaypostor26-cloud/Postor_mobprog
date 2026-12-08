@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import 'custom_text.dart';
-
-// One post in the newsfeed: avatar, name, date, post text,
-// an optional image, and the like, comment, and share row.
-// Enhancement 1: the image area uses the Image widget.
-// Enhancement 2: the avatar uses a profile image.
-// Enhancement 3: the like and comment buttons are widgets.
 
 class NewsFeedCard extends StatelessWidget {
   static const Map<String, String> _avatarAssetsByAuthor = {
@@ -22,6 +17,7 @@ class NewsFeedCard extends StatelessWidget {
     required this.text,
     required this.likes,
     this.imageAsset,
+    this.imageUrl,
     required this.onLike,
   });
 
@@ -30,6 +26,7 @@ class NewsFeedCard extends StatelessWidget {
   final String text;
   final int likes;
   final String? imageAsset;
+  final String? imageUrl;
   final VoidCallback onLike;
 
   @override
@@ -44,10 +41,9 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Avatar, name, and date.
+            // AUTHOR INFORMATION
             Row(
               children: [
-                // Profile avatar.
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
@@ -59,50 +55,59 @@ class NewsFeedCard extends StatelessWidget {
                       : null,
                 ),
                 SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(text: authorName, fontWeight: FontWeight.bold),
-                    CustomText(text: date, fontSize: 13, color: AppColors.grey),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(text: authorName, fontWeight: FontWeight.bold),
+                      CustomText(
+                        text: date,
+                        fontSize: 13,
+                        color: AppColors.grey,
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 const Icon(Icons.more_horiz, color: AppColors.grey),
               ],
             ),
+
             SizedBox(height: 10.h),
-            // Post text.
+
+            // POST TEXT
             CustomText(text: text),
+
             SizedBox(height: 10.h),
-            // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
-            if (imageAsset != null)
+
+            // IMAGE SUPPORT: ASSET, NETWORK, AND FALLBACK
+            if ((imageUrl != null && imageUrl!.trim().isNotEmpty) ||
+                (imageAsset != null && imageAsset!.trim().isNotEmpty))
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  imageAsset!,
-                  width: double.infinity,
-                  height: 200.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: double.infinity,
-                      height: 200.h,
-                      color: AppColors.lightGrey,
-                      alignment: Alignment.center,
-                      child: const CustomText(
-                        text: 'Post image',
-                        color: AppColors.grey,
+                child: imageUrl != null && imageUrl!.trim().isNotEmpty
+                    ? Image.network(
+                        imageUrl!,
+                        width: double.infinity,
+                        height: 200.h,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return _imageFallback();
+                        },
+                      )
+                    : Image.asset(
+                        imageAsset!,
+                        width: double.infinity,
+                        height: 200.h,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return _imageFallback();
+                        },
                       ),
-                    );
-                  },
-                ),
               ),
+
             SizedBox(height: 10.h),
-            // Likes, comments, and shares.
+
+            // LIKES AND COMMENTS
             Row(
               children: [
                 const Icon(
@@ -113,18 +118,19 @@ class NewsFeedCard extends StatelessWidget {
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
-                  fontSize: 13,
-                  color: AppColors.grey,
+                Flexible(
+                  child: Text(
+                    '42 Comments   5 Shares',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13.sp, color: AppColors.grey),
+                  ),
                 ),
               ],
             ),
+
             const Divider(),
-            // Like, Comment, and Share buttons.
-            // TODO (Enhancement 3): Change the like and comment icon
-            // buttons into widget-based buttons. They are already
-            // widgets below; style them to match the example output.
+
+            // ACTION BUTTONS
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -133,21 +139,19 @@ class NewsFeedCard extends StatelessWidget {
                   label: 'Like',
                   onTap: onLike,
                 ),
-                _ActionButton(
+                const _ActionButton(
                   icon: Icons.comment_outlined,
                   label: 'Comment',
-                  onTap: () {},
                 ),
-                _ActionButton(
-                  icon: Icons.share_outlined,
-                  label: 'Share',
-                  onTap: () {},
-                ),
+                const _ActionButton(icon: Icons.share_outlined, label: 'Share'),
               ],
             ),
+
             SizedBox(height: 8.h),
-            // Write a comment field.
+
+            // COMMENT FIELD
             Container(
+              width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
                 color: AppColors.lightGrey,
@@ -163,30 +167,46 @@ class NewsFeedCard extends StatelessWidget {
       ),
     );
   }
+
+  Widget _imageFallback() {
+    return Container(
+      width: double.infinity,
+      height: 150.h,
+      color: AppColors.lightGrey,
+      alignment: Alignment.center,
+      child: const Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.image_not_supported, color: AppColors.grey, size: 35),
+          SizedBox(height: 6),
+          Text('Image unavailable', style: TextStyle(color: AppColors.grey)),
+        ],
+      ),
+    );
+  }
 }
 
-// A small like, comment, or share button.
 class _ActionButton extends StatelessWidget {
-  const _ActionButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
+  const _ActionButton({required this.icon, required this.label, this.onTap});
 
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Row(
-        children: [
-          Icon(icon, color: AppColors.grey, size: 20),
-          SizedBox(width: 6.w),
-          CustomText(text: label, color: AppColors.grey),
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 4.w),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: AppColors.grey, size: 20),
+            SizedBox(width: 6.w),
+            CustomText(text: label, color: AppColors.grey),
+          ],
+        ),
       ),
     );
   }

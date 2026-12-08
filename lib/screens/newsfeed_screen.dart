@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
-
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
+import '../widgets/post_card.dart';
 
 class Post {
   Post({
@@ -14,6 +8,7 @@ class Post {
     required this.text,
     required this.likes,
     this.imageAsset,
+    this.imageUrl,
   });
 
   final String authorName;
@@ -21,6 +16,7 @@ class Post {
   final String text;
   int likes;
   final String? imageAsset;
+  final String? imageUrl;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -32,16 +28,12 @@ class NewsFeedScreen extends StatefulWidget {
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
-    // Post 1 - Your post
     Post(
       authorName: 'Arjay Postor',
       date: 'November 26, 2026',
       text: 'Love yall man',
       likes: 100,
-      imageAsset: null,
     ),
-
-    // Post 2 - Classmate's post
     Post(
       authorName: 'Lance Quinones',
       date: 'December 7, 2026',
@@ -49,77 +41,55 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       likes: 420,
       imageAsset: 'assets/images/images.png',
     ),
-
-    // Post 3
     Post(
       authorName: 'Juan Dela Cruz',
       date: 'November 27, 2026',
       text: 'Enjoying my day with friends!',
       likes: 85,
-      imageAsset: null,
     ),
-
-    // Post 4
     Post(
       authorName: 'Maria Santos',
       date: 'November 28, 2026',
       text: 'Small progress is still progress.',
       likes: 150,
-      imageAsset: null,
     ),
-
-    // Post 5
     Post(
       authorName: 'Kevin Reyes',
       date: 'November 29, 2026',
       text: 'Basketball day! Nothing beats playing with friends.',
       likes: 230,
-      imageAsset: null,
     ),
-
-    // Post 6
     Post(
       authorName: 'Angela Garcia',
       date: 'November 30, 2026',
       text: 'Stay positive and keep moving forward.',
       likes: 95,
-      imageAsset: null,
     ),
-
-    // Post 7
     Post(
       authorName: 'Mark Villanueva',
       date: 'December 1, 2026',
       text: 'Another day, another opportunity to improve.',
       likes: 178,
-      imageAsset: null,
     ),
-
-    // Post 8
     Post(
       authorName: 'Joshua Ramos',
       date: 'December 2, 2026',
       text: 'Hard work always pays off. Keep grinding!',
       likes: 310,
-      imageAsset: null,
     ),
-
-    // Post 9
     Post(
       authorName: 'Sophia Cruz',
       date: 'December 2, 2026',
       text: 'Making memories that will last forever.',
       likes: 125,
-      imageAsset: null,
     ),
-
-    // Post 10
     Post(
       authorName: 'Daniel Flores',
       date: 'December 2, 2026',
       text: 'Good things take time. Trust the process.',
       likes: 200,
-      imageAsset: null,
+      // Example network image. Replace with a valid image URL if desired.
+      imageUrl: 'https://picsum.photos/800/500',
     ),
   ];
 
@@ -135,12 +105,14 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
+
         return NewsFeedCard(
           authorName: post.authorName,
           date: post.date,
           text: post.text,
           likes: post.likes,
           imageAsset: post.imageAsset,
+          imageUrl: post.imageUrl,
           onLike: () => _likePost(index),
         );
       },
